@@ -1,0 +1,406 @@
+/* ================= GLOBAL RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: url("IMAGES/photo-1462206092226-f46025ffe607.jpg") center / cover no-repeat fixed;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* ================= MAIN CONTAINER ================= */
+.container {
+  width: 95%;
+  max-width: 1600px;
+  min-height: calc(100vh - 60px);
+  margin: auto;
+
+  /* GLASS EFFECT */
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+/* ================= HEADER ================= */
+.header {
+  background: rgba(0, 20, 60, 0.750); /* navy glass */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  color: white;
+  padding: 28px;
+  text-align: center;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ================= LAYOUT GRID ================= */
+.main-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 22px;
+  padding: 30px;
+}
+
+/* ================= CARD SECTIONS ================= */
+.section {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.section h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #16213e;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e5e9f0;
+  padding-bottom: 10px;
+}
+
+/* ================= SEARCH ================= */
+.search-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 2px solid #dce1ea;
+  font-size: 14px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #16213e;
+}
+
+/* ================= USER INFO ================= */
+.user-info {
+  margin-top: 20px;
+  padding: 16px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e1e6ef;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: none;
+  
+
+}
+
+.user-info:hover {
+  background: #f1f4fb;
+  border-color: #16213e;
+  box-shadow: 0 6px 18px rgba(22, 33, 62, 0.15);
+}
+
+.user-info h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: #16213e;
+}
+
+.user-info p {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #495057;
+}
+
+/* ================= TRANSACTIONS ================= */
+.transactions-list {
+  max-height: 400px;
+  overflow-y: auto;
+  display:none;
+}
+
+.transaction-item {
+  background: white;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #e1e6ef;
+  transition: all 0.2s ease;
+}
+
+.transaction-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.transaction-item p {
+  font-size: 13.5px;
+  margin-bottom: 5px;
+  color: #343a40;
+}
+
+.transaction-amount {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.amount-positive {
+  color: #28a745;
+}
+
+.amount-negative {
+  color: #dc3545;
+}
+
+/* ================= ACTIONS ================= */
+.actions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+  background: #16213e;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0f1626;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-warning {
+  background: #ffc107;
+  color: #212529;
+}
+
+.btn-success {
+  background: #28a745;
+  color: white;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+
+/* ================= MODALS ================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+
+  animation: modalFade 0.3s ease;
+}
+
+
+@keyframes modalFade {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-content h2 {
+  font-size: 22px;
+  color: #16213e;
+  margin-bottom: 22px;
+}
+
+/* ================= FORMS ================= */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #dce1ea;
+  font-size: 14px;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #16213e;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ================= UTILITIES ================= */
+.hidden {
+  display: none !important;
+}
+
+.placeholder-text, .placeholder-text2 {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= SCROLLBAR ================= */
+.transactions-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.transactions-list::-webkit-scrollbar-thumb {
+  background: #16213e;
+  border-radius: 4px;
+}
+
+.transactions-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+/* ================= WITHDRAWALS ================= */ /* <<< NEW */
+#withdrawalsWrap { 
+  margin-bottom: 20px; 
+} 
+
+#withdrawalsList { 
+  max-height: 400px; 
+  overflow-y: auto; 
+} 
+
+.withdrawal-item { 
+  background: white; 
+  padding: 14px; 
+  border-radius: 10px; 
+  margin-bottom: 12px; 
+  border: 1px solid #e1e6ef; 
+  transition: all 0.2s ease; 
+} 
+.withdrawal-item:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12); 
+} 
+
+.withdrawal-item p { 
+  font-size: 13.5px; 
+  margin-bottom: 5px;
+  color: #343a40; 
+} 
+
+.withdrawal-amount { 
+  font-size: 15px; 
+  font-weight: 600; 
+  color: #dc3545; 
+} 
+
+
+#error{
+    display: none;
+}
+
+/* ================= FLOATING RELOAD BUTTON ================= */
+.reload-floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 22px;
+  background: #16213e;
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  transition: all 0.25s ease;
+  z-index: 999;
+}
+
+.reload-floating-btn:hover {
+  transform: rotate(90deg) scale(1.05);
+  background: #0f1626;
+}
