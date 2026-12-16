@@ -1,7 +1,12 @@
 <?php
 session_start();
 
-$db = new mysqli('localhost','root','','wallet_db');
+$$db = new mysqli(
+    getenv('DB_HOST') ?: 'localhost',
+    getenv('DB_USER') ?: 'root',
+    getenv('DB_PASSWORD') ?: '',
+    getenv('DB_NAME') ?: 'wallet_db'
+);
 if ($db->connect_error) die("DB error");
 
 /* ===== SECURITY CHECK ===== */

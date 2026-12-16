@@ -1,0 +1,22 @@
+
+# Git files
+.git
+.gitignore
+
+# GitHub workflows
+.github
+
+# Environment secrets
+.env
+.env.*
+
+# Database SQL files (handled by MySQL container)
+wallet_db/
+
+# Node dependencies
+node_modules/
+
+# Local development files
+.vscode/
+.idea/
+*.log

@@ -2,7 +2,12 @@
 $message = "";
 $success_message = "";
 try {
-    $db = new mysqli('localhost', 'root', '', 'wallet_db');
+    $db = new mysqli(
+    getenv('DB_HOST') ?: 'localhost',
+    getenv('DB_USER') ?: 'root',
+    getenv('DB_PASSWORD') ?: '',
+    getenv('DB_NAME') ?: 'wallet_db'
+);
 } catch (\Exception $e) {
     // Die with a connection error message
     die("<h1>Database Connection Failed!</h1><p>Error: " . $e->getMessage() . "</p>");

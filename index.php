@@ -4,7 +4,12 @@ session_start();
 $message = $_SESSION['error'] ?? '';
 unset($_SESSION['error']);
 
-$db = new mysqli('localhost', 'root', '', 'wallet_db');
+$db = new mysqli(
+    getenv('DB_HOST') ?: 'localhost',
+    getenv('DB_USER') ?: 'root',
+    getenv('DB_PASSWORD') ?: '',
+    getenv('DB_NAME') ?: 'wallet_db'
+);
 if ($db->connect_error) {
     die("Database connection failed");
 }
@@ -89,7 +94,7 @@ if (isset($_POST['LOGIN'])) {
     }
 
     /* ---- PASSWORD CHECK ---- */
-    if (!password_verify($password, $dbPassword)) {
+    if (!is_string($dbPassword) || !password_verify($password, $dbPassword)) {
         $_SESSION['error'] = "Invalid email or password";
         header("Location: index.php");
         exit();

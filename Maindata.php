@@ -9,7 +9,12 @@ if (!isset($_SESSION["signup_email"]) || empty($_SESSION['signup_email'])) {
 $userEmail = $_SESSION["signup_email"];
 $userId = $_SESSION['userID'];
 try {
-    $db = new mysqli('localhost', 'root', '', 'wallet_db');
+    $db = new mysqli(
+    getenv('DB_HOST') ?: 'localhost',
+    getenv('DB_USER') ?: 'root',
+    getenv('DB_PASSWORD') ?: '',
+    getenv('DB_NAME') ?: 'wallet_db'
+);
 } catch (\Exception $e) {
     // Die with a connection error message
     die("<h1>Database Connection Failed!</h1><p>Error: " . $e->getMessage() . "</p>");
